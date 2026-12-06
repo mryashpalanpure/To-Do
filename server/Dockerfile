@@ -1,13 +1,19 @@
-FROM node:20.19.0
+FROM node:20-alpine AS dependencies
 
 WORKDIR /app
 
 COPY package*.json ./
 
-RUN npm install
+RUN npm ci --omit=dev
 
-COPY . .
+FROM node:20-alpine AS production 
+
+WORKDIR /app
+
+COPY --from=dependenices /app/node_modules ./node_modules
+
+COPY src ./src
 
 EXPOSE 5000
 
-ENTRYPOINT ["npm","run","dev"]
+CMD ["node","src/index.js"]
