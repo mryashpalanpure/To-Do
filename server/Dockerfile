@@ -10,7 +10,7 @@ FROM node:20-alpine AS production
 
 WORKDIR /app
 
-COPY --from=dependenices /app/node_modules ./node_modules
+COPY --from=dependencies /app/node_modules ./node_modules
 
 COPY src ./src
 
