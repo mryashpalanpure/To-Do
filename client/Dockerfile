@@ -1,4 +1,4 @@
-FROM node:20.19.0
+FROM node:20-alpine AS Build
 
 WORKDIR /app
 
@@ -8,6 +8,12 @@ RUN npm install
 
 COPY . .
 
-EXPOSE 5173
+RUN npm run build
 
-ENTRYPOINT ["npm","run","dev"]
+FROM nginx:alpine
+
+COPY --from=Build /app/dist /usr/share/nginx/html
+
+EXPOSE 80
+
+CMD ["nginx","-g","daemon off;"]
