@@ -10,7 +10,7 @@ export function Header({ health, onRefresh, onNewTask, isRefreshing }) {
           <Layers size={22} />
         </div>
         <div>
-          <h1>TaskFlow</h1>
+          <h1>TaskFlow Build By Yash Palanpure</h1>
           <p className="subtitle">3-Tier MERN Stack (React · Express · MongoDB)</p>
         </div>
       </div>
